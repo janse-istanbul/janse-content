@@ -1,16 +1,16 @@
 {
   "format": 1,
   "latest": {
-    "contentVersion": 202612200801,
-    "label": "0.2.0",
-    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612200801.jansepack",
-    "sha256": "228d0fc3ee84e090a0136e6cb571ef03443083d2526d328bfbbe6bace9b04304",
-    "size": 332145,
+    "contentVersion": 202612200859,
+    "label": "1.0.0",
+    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612200859.jansepack",
+    "sha256": "57c6e2ad26311ef8a4dc67e167d33a06c256ae60f837f4a56b54c6538181829c",
+    "size": 524658,
     "minApp": "0.4.0",
     "notes": {
-      "fa": "فصل سوم — ابزارشناسی و آفرینش چندرسانه‌ای (تصویر، صدا، ویدیو و پروژه‌های چندوجهی)",
-      "tr": "Üçüncü bölüm — Yapay Zekâ Araçları ve Çoklu Ortam Üretimi (görsel, ses, video ve çok modlu projeler)",
-      "en": "Chapter 3 — AI Tools & Multimodal Creation (images, audio, video and multimodal projects)"
+      "fa": "نسخه ۱٫۰ — دوره کامل ژانسه با ۶ فصل و ۱۸ درس؛ از مبانی هوش مصنوعی تا عامل‌های خودمختار، اخلاق و افق ۲۰۷۵",
+      "tr": "Sürüm 1.0 — 6 ünite ve 18 dersle eksiksiz JANSE programı; yapay zekâ temellerinden otonom ajanlara, etiğe ve 2075 ufkuna",
+      "en": "Version 1.0 — the complete JANSE programme with 6 chapters and 18 lessons, from AI foundations to autonomous agents, ethics and Horizon 2075"
     }
   }
 }
