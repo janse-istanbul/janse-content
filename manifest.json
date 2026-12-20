@@ -1,10 +1,10 @@
 {
   "format": 1,
   "latest": {
-    "contentVersion": 202612200859,
+    "contentVersion": 202612200903,
     "label": "1.0.0",
-    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612200859.jansepack",
-    "sha256": "57c6e2ad26311ef8a4dc67e167d33a06c256ae60f837f4a56b54c6538181829c",
+    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612200903.jansepack",
+    "sha256": "3b2a5435cb3a4ac09753fcc3178a3f9484cd7fff604173bb0bbecf719124b4fc",
     "size": 524658,
     "minApp": "0.4.0",
     "notes": {
