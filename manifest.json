@@ -1,16 +1,16 @@
 {
   "format": 1,
   "latest": {
-    "contentVersion": 202612201137,
-    "label": "1.0.0",
-    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612201137.jansepack",
-    "sha256": "c8f4c4d4ccbccf3383a2da210cdd9c2904d3da2d852b0cee3ada60ed7d8ce2c7",
-    "size": 1220980,
-    "minApp": "0.4.0",
+    "contentVersion": 202612201346,
+    "label": "2.0.0",
+    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612201346.jansepack",
+    "sha256": "0471f3af1fa12b00203fc284c810a0c5fe8f9e1927901c22054265ee3a317da2",
+    "size": 1225076,
+    "minApp": "2.0.0",
     "notes": {
-      "fa": "نسخه ۱٫۰ — دوره کامل ژانسه با ۶ فصل و ۱۸ درس؛ از مبانی هوش مصنوعی تا عامل‌های خودمختار، اخلاق و افق ۲۰۷۵",
-      "tr": "Sürüm 1.0 — 6 ünite ve 18 dersle eksiksiz JANSE programı; yapay zekâ temellerinden otonom ajanlara, etiğe ve 2075 ufkuna",
-      "en": "Version 1.0 — the complete JANSE programme with 6 chapters and 18 lessons, from AI foundations to autonomous agents, ethics and Horizon 2075"
+      "fa": "نسخه ۲٫۰ — فصل ۱ رایگان و فصل‌های ۲ تا ۶ با مجوز؛ محیط اجرای آفلاین پایتون با ۸ مأموریت کدنویسی، آزمایشگاه تعاملی در هر فصل، بازیابی امن رمز معلم و کد QR روی گواهی",
+      "tr": "Sürüm 2.0 — 1. ünite ücretsiz, 2–6. üniteler lisanslı; 8 kodlama görevli çevrimdışı Python ortamı, her ünitede etkileşimli laboratuvar, güvenli öğretmen şifresi kurtarma ve sertifikada QR kod",
+      "en": "Version 2.0 — chapter 1 free, chapters 2–6 licensed; offline Python sandbox with 8 coding missions, an interactive lab in every chapter, secure teacher-password recovery and a QR code on certificates"
     }
   }
 }
