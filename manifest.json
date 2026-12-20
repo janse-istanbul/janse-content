@@ -1,16 +1,16 @@
 {
   "format": 1,
   "latest": {
-    "contentVersion": 202612201346,
-    "label": "2.0.0",
-    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612201346.jansepack",
-    "sha256": "0471f3af1fa12b00203fc284c810a0c5fe8f9e1927901c22054265ee3a317da2",
+    "contentVersion": 202612201648,
+    "label": "2.1.0",
+    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612201648.jansepack",
+    "sha256": "dfc2527895333a56bc595402e266f062d1dc4b4ed5c24f33c5878abce6233260",
     "size": 1225076,
     "minApp": "2.0.0",
     "notes": {
-      "fa": "نسخه ۲٫۰ — فصل ۱ رایگان و فصل‌های ۲ تا ۶ با مجوز؛ محیط اجرای آفلاین پایتون با ۸ مأموریت کدنویسی، آزمایشگاه تعاملی در هر فصل، بازیابی امن رمز معلم و کد QR روی گواهی",
-      "tr": "Sürüm 2.0 — 1. ünite ücretsiz, 2–6. üniteler lisanslı; 8 kodlama görevli çevrimdışı Python ortamı, her ünitede etkileşimli laboratuvar, güvenli öğretmen şifresi kurtarma ve sertifikada QR kod",
-      "en": "Version 2.0 — chapter 1 free, chapters 2–6 licensed; offline Python sandbox with 8 coding missions, an interactive lab in every chapter, secure teacher-password recovery and a QR code on certificates"
+      "fa": "نسخه ۲٫۱ — خرید آنلاین و فعال‌سازی فوری با کد خرید، قیمت سطح‌ها داخل برنامه، و امنیت بیشتر مجوزها (کلید فرعی آنلاین قابل ابطال)",
+      "tr": "Sürüm 2.1 — çevrimiçi satın alma ve satın alma koduyla anında etkinleştirme, uygulama içinde seviye fiyatları ve daha güvenli lisanslar (iptal edilebilir çevrimiçi alt anahtar)",
+      "en": "Version 2.1 — online purchase with instant purchase-code activation, plan prices inside the app, and safer licences (revocable online sub-key)"
     }
   }
 }
