@@ -1,0 +1,30 @@
+{
+  "workerUrl": "https://janse-store.YOUR-ACCOUNT.workers.dev",
+  "paddleClientToken": "",
+  "paddleEnvironment": "sandbox",
+  "storeUrl": "https://janse-istanbul.github.io/janse-content/store/",
+  "downloadUrl": "https://github.com/janse-istanbul/janse-content/releases/latest",
+  "videoUrl": "",
+  "support": {
+    "email": "info@jansegroup.com",
+    "phone": "+90 212 000 00 00",
+    "whatsapp": "905527407581",
+    "website": "https://janse-istanbul.github.io/janse-content/store/",
+    "verify_url": "https://janse-istanbul.github.io/janse-content/verify/",
+    "address": {
+      "fa": "استانبول، ترکیه (مایا اکار-شماره 63-طبقه 16-شیشلی )",
+      "tr": "İstanbul, Türkiye (maya akar*NO:63*kat:16-sisli)",
+      "en": "Istanbul, Türkiye (maya akar*NO:63*kat:16-sisli)"
+    },
+    "hours": {
+      "fa": "دوشنبه تا جمعه، ۱۰ تا ۱۸ (به وقت استانبول)",
+      "tr": "Pazartesi–Cuma, 10:00–18:00 (İstanbul saati)",
+      "en": "Monday–Friday, 10:00–18:00 (Istanbul time)"
+    }
+  },
+  "legal": {
+    "sales": "",
+    "eula": "",
+    "privacy": ""
+  }
+}

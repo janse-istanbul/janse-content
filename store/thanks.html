@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JANSE — Purchase</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/vazirmatn@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(900px 500px at 50% -10%,rgba(139,124,246,.2),transparent),#060a14;color:#e8f0ff;font:16px/1.7 "Inter Variable",system-ui,sans-serif;padding:20px}
+[dir=rtl] body{font-family:"Vazirmatn Variable",system-ui,sans-serif}
+.card{max-width:560px;width:100%;background:#0d1424;border:1px solid #1d2a44;border-radius:16px;padding:28px;text-align:center}
+.code{font:700 26px/1.4 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#ffb547;border:1px dashed #ffb547;border-radius:10px;padding:14px;margin:16px 0;direction:ltr;user-select:all}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#4cf0ff,#8b7cf6);color:#050912;text-decoration:none}
+ol{text-align:start;color:#9fb0cc}.muted{color:#6b7a96;font-size:14px}
+.spin{width:36px;height:36px;border:3px solid #1d2a44;border-top-color:#4cf0ff;border-radius:50%;margin:16px auto;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+<script>
+const T = {
+  tr: { dir: "ltr", wait: "Ödemeniz doğrulanıyor…", ok: "Teşekkürler! Etkinleştirme kodunuz:", copy: "Kodu kopyala", copied: "Kopyalandı ✓",
+    steps: ["JANSE uygulamasını açın (yoksa indirin).", "Ayarlar → Lisans ve üniteler → «Satın alma koduyla etkinleştir».", "Kodu yapıştırın. Bilgisayar bir kez internete bağlı olmalı."],
+    seats: (n) => `Bu kod ${n} bilgisayarda çalışır. Kod ayrıca e-postanıza gönderildi.`, failed: "Ödeme tamamlanamadı veya onaylanmadı. Kartınızdan para çekildiyse bize yazın.",
+    slow: "Onay biraz uzun sürüyor. Bu sayfayı açık bırakın veya birkaç dakika sonra e-postanızı kontrol edin.", none: "Bu tarayıcıda bekleyen bir satın alma bulunamadı. Kodunuz e-postanızdadır.", back: "Mağazaya dön" },
+  fa: { dir: "rtl", wait: "در حال تأیید پرداخت…", ok: "سپاس! کد فعال‌سازی شما:", copy: "کپی کد", copied: "کپی شد ✓",
+    steps: ["برنامه ژانسه را باز کنید (اگر ندارید، دانلود کنید).", "تنظیمات ← مجوز و فصل‌ها ← «فعال‌سازی با کد خرید».", "کد را بچسبانید. کامپیوتر باید یک بار به اینترنت وصل باشد."],
+    seats: (n) => `این کد روی ${n.toLocaleString("fa")} کامپیوتر کار می‌کند. کد به ایمیل شما هم فرستاده شد.`, failed: "پرداخت کامل یا تأیید نشد. اگر مبلغ از کارت کم شده، به ما پیام دهید.",
+    slow: "تأیید کمی طول می‌کشد. این صفحه را باز بگذارید یا چند دقیقه بعد ایمیلتان را ببینید.", none: "خرید در انتظاری در این مرورگر پیدا نشد. کد شما در ایمیلتان است.", back: "بازگشت به فروشگاه" },
+  en: { dir: "ltr", wait: "Confirming your payment…", ok: "Thank you! Your activation code:", copy: "Copy code", copied: "Copied ✓",
+    steps: ["Open the JANSE app (download it if needed).", "Settings → Licence & chapters → “Activate with purchase code”.", "Paste the code. The computer needs internet once."],
+    seats: (n) => `This code works on ${n} computer(s). It was also e-mailed to you.`, failed: "The payment was not completed or not confirmed. If your card was charged, please contact us.",
+    slow: "Confirmation is taking a while. Keep this page open or check your e-mail in a few minutes.", none: "No pending purchase found in this browser. Your code is in your e-mail.", back: "Back to the store" },
+};
+const h = new URLSearchParams(location.hash.slice(1));
+const lang = ["tr", "fa", "en"].includes(h.get("lang")) ? h.get("lang") : (localStorage.getItem("janse.lang") || "en");
+const t = T[lang];
+document.documentElement.lang = lang; document.documentElement.dir = t.dir;
+const card = document.getElementById("card");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const back = `<p><a class="btn" href="./?lang=${lang}">${t.back}</a></p>`;
+// remove the secret from the address bar / history
+history.replaceState(null, "", location.pathname);
+
+(async () => {
+  if (h.get("failed")) { card.innerHTML = `<p>${t.failed}</p>${back}`; return; }
+  const claim = h.get("c") || localStorage.getItem("janse.claim");
+  if (!claim) { card.innerHTML = `<p>${t.none}</p>${back}`; return; }
+  card.innerHTML = `<div class="spin"></div><p>${t.wait}</p>`;
+  let cfg = {};
+  try { cfg = await (await fetch("config.json", { cache: "no-store" })).json(); } catch {}
+  for (let i = 0; i < 40; i++) {
+    try {
+      const r = await fetch(`${cfg.workerUrl}/api/claim?c=${encodeURIComponent(claim)}`, { cache: "no-store" });
+      const j = await r.json();
+      if (j.status === "paid") {
+        localStorage.removeItem("janse.claim");
+        card.innerHTML = `<h2>${t.ok}</h2><div class="code" id="code">${esc(j.code)}</div>
+          <button class="btn" id="cp">${t.copy}</button><ol>${t.steps.map((s) => `<li>${s}</li>`).join("")}</ol><p class="muted">${t.seats(j.seats)}</p>`;
+        document.getElementById("cp").onclick = async (e) => { try { await navigator.clipboard.writeText(j.code); e.target.textContent = t.copied; } catch {} };
+        return;
+      }
+      if (j.status === "failed" || j.status === "refunded") { card.innerHTML = `<p>${t.failed}</p>${back}`; return; }
+    } catch {}
+    if (i === 12) card.innerHTML = `<div class="spin"></div><p>${t.slow}</p>`;
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  card.innerHTML = `<p>${t.slow}</p>${back}`;
+})();
+</script>
+</body>
+</html>

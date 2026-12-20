@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JANSE AI Academy — Yapay zekâyı gençler için öğreten çevrimdışı akademi</title>
+<meta name="description" content="Offline, trilingual (Türkçe · فارسی · English) AI academy for ages 14+: prompt engineering, multimodal tools, Python, agents and AI ethics.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/vazirmatn@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<style>
+:root{--bg:#060a14;--panel:#0d1424;--edge:#1d2a44;--text:#e8f0ff;--dim:#9fb0cc;--mute:#6b7a96;--cyan:#4cf0ff;--violet:#8b7cf6;--emerald:#22d3a0;--amber:#ffb547;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(139,124,246,.18),transparent),radial-gradient(900px 500px at 0% 10%,rgba(76,240,255,.12),transparent),var(--bg);color:var(--text);font:16px/1.65 "Inter Variable",system-ui,sans-serif}
+[dir=rtl] body{font-family:"Vazirmatn Variable",system-ui,sans-serif}
+a{color:var(--cyan)}img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(6,10,20,.72);border-bottom:1px solid var(--edge)}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-weight:800;letter-spacing:.32em;color:var(--cyan);text-decoration:none}
+.nav nav{display:flex;gap:18px;margin-inline-start:auto}.nav nav a{color:var(--dim);text-decoration:none;font-size:14px}
+.langs{display:flex;gap:4px}.langs button,.seg button{background:transparent;border:1px solid var(--edge);color:var(--dim);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+.langs button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--cyan);color:#031016;border-color:var(--cyan)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:48px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.nav nav{display:none}}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:10px 0 16px}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--dim);font-size:18px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn--p{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#050912}.btn--g{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--edge)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.shot{border-radius:var(--r);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px var(--edge)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{font-size:13px;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px}
+section{padding:56px 0}h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}.sub{color:var(--dim);margin:0 0 30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:20px}
+.card h3{margin:6px 0 6px;font-size:18px}.card p{margin:0;color:var(--dim);font-size:15px}
+.ch{display:flex;gap:10px;align-items:flex-start}.ch b{color:var(--cyan);font-size:22px;min-width:30px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.gallery{grid-template-columns:1fr}}
+.gallery figure{margin:0}.gallery figcaption{color:var(--mute);font-size:13px;margin-top:8px}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:var(--r);box-shadow:0 0 0 1px var(--edge)}
+.pricebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+.tier{position:relative;display:flex;flex-direction:column;gap:12px}
+.tier.hl{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),0 20px 60px rgba(139,124,246,.18)}
+.badge{position:absolute;top:-11px;inset-inline-end:16px;background:var(--violet);color:#fff;font-size:12px;border-radius:999px;padding:3px 10px}
+.price{font-size:34px;font-weight:800}.price small{font-size:14px;color:var(--mute);font-weight:500}
+.tier ul{margin:0;padding-inline-start:18px;color:var(--dim);font-size:14px}
+.tier .btn{margin-top:auto;justify-content:center}
+.school{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.note{color:var(--mute);font-size:13px;margin-top:12px}
+.faq details{border-bottom:1px solid var(--edge);padding:14px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--dim);margin:8px 0 0}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.contact .card{display:grid;gap:8px;align-content:start}.contact .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.contact .v{font-size:17px;font-weight:600;word-break:break-word}.contact .row{display:flex;gap:8px;flex-wrap:wrap}
+.btn--sm{padding:9px 14px;font-size:14px}.btn--wa{background:linear-gradient(90deg,#25d366,#128c7e);color:#04140a}
+footer{border-top:1px solid var(--edge);padding:28px 0;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:1px solid var(--edge);border-radius:var(--r);background:var(--panel);color:var(--text);max-width:520px;width:calc(100% - 24px);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form label{display:grid;gap:4px;font-size:13px;color:var(--dim)}.form .full{grid-column:1/-1}
+.form input,.form select{background:#070b14;border:1px solid var(--edge);color:var(--text);border-radius:8px;padding:10px;font:inherit}
+.check{display:flex!important;gap:8px;align-items:flex-start;grid-template-columns:none!important}
+.err{color:#ff8a8a;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">JANSE</a>
+  <nav><a href="#chapters" data-t="navChapters"></a><a href="#labs" data-t="navLabs"></a><a href="#pricing" data-t="navPricing"></a><a href="#faq" data-t="navFaq"></a><a href="#contact" data-t="navContact"></a></nav>
+  <div class="langs" role="group" aria-label="Language"><button data-lang="tr">TR</button><button data-lang="fa">فا</button><button data-lang="en">EN</button></div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow" data-t="eyebrow"></div>
+    <h1 data-t-html="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="cta"><a class="btn btn--p" href="#pricing" data-t="ctaBuy"></a><a class="btn btn--g" id="dl" href="#" data-t="ctaFree"></a></div>
+    <div class="chips"><span class="chip" data-t="chip1"></span><span class="chip" data-t="chip2"></span><span class="chip" data-t="chip3"></span><span class="chip" data-t="chip4"></span></div>
+  </div>
+  <img class="shot" src="shot-path.jpg" alt="JANSE learning path" width="1200" height="833">
+</div>
+
+<section id="chapters"><div class="wrap">
+  <h2 data-t="chTitle"></h2><p class="sub" data-t="chSub"></p>
+  <div class="grid3" id="chapterCards"></div>
+</div></section>
+
+<section id="labs"><div class="wrap">
+  <h2 data-t="labsTitle"></h2><p class="sub" data-t="labsSub"></p>
+  <div id="videoSlot"></div>
+  <div class="gallery">
+    <figure><img class="shot" src="shot-python.jpg" alt="" loading="lazy"><figcaption data-t="capPy"></figcaption></figure>
+    <figure><img class="shot" src="shot-light.jpg" alt="" loading="lazy"><figcaption data-t="capLight"></figcaption></figure>
+    <figure><img class="shot" src="shot-bias.jpg" alt="" loading="lazy"><figcaption data-t="capBias"></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="pricebar">
+    <div><h2 data-t="priceTitle"></h2><p class="sub" style="margin:0" data-t="priceSub"></p></div>
+    <div class="seg" role="group"><button data-region="TR" data-t="regionTR"></button><button data-region="INTL" data-t="regionINTL"></button></div>
+  </div>
+  <div class="tiers" id="tiers"></div>
+  <div class="card school" id="schoolCard" hidden></div>
+  <p class="note" id="taxNote"></p>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <h2 data-t="faqTitle"></h2>
+  <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 data-t="ctTitle"></h2><p class="sub" data-t="ctSub"></p>
+  <div class="contact" id="contactCards"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© JANSE AI Academy · İstanbul</span><span id="legal"></span></div></footer>
+
+<dialog id="buyDlg">
+  <form method="dialog" id="buyForm">
+    <h3 style="margin-top:0" id="buyTitle"></h3>
+    <div class="form">
+      <label><span data-t="fName"></span><input name="name" required maxlength="60" autocomplete="given-name"></label>
+      <label><span data-t="fSurname"></span><input name="surname" required maxlength="60" autocomplete="family-name"></label>
+      <label class="full"><span data-t="fEmail"></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label><span data-t="fPhone"></span><input name="phone" maxlength="20" autocomplete="tel"></label>
+      <label><span data-t="fCity"></span><input name="city" required maxlength="60" autocomplete="address-level2"></label>
+      <label class="full"><span data-t="fAddress"></span><input name="address" required maxlength="200" autocomplete="street-address"></label>
+      <label><span data-t="fQty"></span><input name="quantity" type="number" min="1" max="50" value="1"></label>
+      <label class="full check"><input type="checkbox" name="terms" required><span data-t-html="fTerms"></span></label>
+      <label class="full check"><input type="checkbox" name="instant" required><span data-t="fInstant"></span></label>
+    </div>
+    <p class="err" id="buyErr"></p>
+    <div class="cta" style="margin-top:6px"><button class="btn btn--p" id="buyGo" value="go" data-t="fPay"></button><button class="btn btn--g" value="cancel" formnovalidate data-t="fCancel"></button></div>
+  </form>
+</dialog>
+
+<script>
+const T = {
+tr:{dir:"ltr",navChapters:"Üniteler",navLabs:"Laboratuvarlar",navPricing:"Fiyatlar",navContact:"İletişim",ctTitle:"Destek ve iletişim",ctSub:"Soru, teknik destek, okul teklifi veya bilgisayar değişikliği için bize ulaşın.",ctEmail:"E-posta",ctPhone:"Telefon",ctOffice:"Ofis",ctLinks:"Bağlantılar",ctWrite:"Yaz",ctCall:"Ara",ctVerify:"Sertifika doğrula",navFaq:"SSS",eyebrow:"14 yaş ve üzeri · çevrimdışı · 3 dil",
+title:"Yapay zekâyı <span>kullanmayı değil, yönetmeyi</span> öğreten akademi",lead:"JANSE, gençlere prompt mühendisliğini, çoklu ortam araçlarını, Python'u, yapay zekâ ajanlarını ve etiği öğreten çevrimdışı bir masaüstü uygulamasıdır. İnternet, hesap ya da reklam yok; öğrenci verisi bilgisayardan çıkmaz.",
+ctaBuy:"Fiyatları gör",ctaFree:"1. üniteyi ücretsiz indir",chip1:"18 ders · 216 soru",chip2:"Çevrimdışı Python laboratuvarı",chip3:"12 prompt görevi",chip4:"İmzalı dijital sertifika",
+chTitle:"6 ünite, tek yolculuk",chSub:"1. ünite herkese ücretsiz. Diğerlerini seviyene göre aç.",
+labsTitle:"Okumak değil, denemek",labsSub:"Her ünitede etkileşimli bir laboratuvar: kod yaz, ışığı ayarla, veri ön yargısını gör.",
+capPy:"Çevrimdışı Python: yaz, çalıştır, görevleri otomatik kontrol et",capLight:"Işık ve kamera stüdyosu: görsel prompt'u adım adım kur",capBias:"Veri ön yargısı simülatörü: adalet farkını gör",
+priceTitle:"Fiyatlar",priceSub:"Tek seferlik ödeme · 1. ünite her zaman ücretsiz",regionTR:"Türkiye (₺)",regionINTL:"Uluslararası ($)",
+taxTR:"Fiyatlara KDV dahildir. Ödeme iyzico güvencesiyle; taksit seçenekleri bankanıza göre değişir.",taxINTL:"Prices in USD. Local VAT / sales tax is added at checkout by Paddle, our reseller (Merchant of Record).",
+popular:"En çok tercih edilen",lifetime:"tek seferlik",perYear:"/ yıl",devices:(n)=>n===1?"1 bilgisayar":`${n} bilgisayar`,chaptersL:(c)=>`Üniteler 1–${Math.max(...c)}`,buy:"Satın al",contact:"İletişime geç",
+incl:["Tüm ders, test ve görevler","Ücretsiz içerik güncellemeleri","Kodla anında etkinleştirme"],exam:"Final sınavı + dijital sertifika",
+schoolLine:(t,p)=>`${t}: ${p}`,
+faqTitle:"Sık sorulan sorular",q1:"İnternet gerekir mi?",a1:"Hayır. Uygulama tamamen çevrimdışı çalışır. Satın alma kodunu etkinleştirmek için yalnızca bir kez internet gerekir; internet olmayan bilgisayarlar için elle etkinleştirme de mümkündür.",
+q2:"Kodu nasıl alırım?",a2:"Ödemeden hemen sonra kod ekranda gösterilir ve e-postanıza gönderilir. Uygulamada Ayarlar → Lisans ve üniteler → «Satın alma koduyla etkinleştir».",
+q3:"Bilgisayarımı değiştirirsem?",a3:"Bize yazın; makul sayıda cihaz değişikliği ücretsizdir.",q4:"Öğrenci verileri nerede?",a4:"Yalnızca sizin bilgisayarınızda. JANSE öğrenci adlarını, puanlarını veya cevaplarını hiçbir zaman almaz.",
+q5:"Sertifika resmî bir diploma mı?",a5:"Hayır. Kursun tamamlandığını ve final sınavının geçildiğini gösteren, dijital imzalı ve QR ile doğrulanabilir bir başarı belgesidir.",
+fName:"Ad",fSurname:"Soyad",fEmail:"E-posta (kod buraya gönderilir)",fPhone:"Telefon (isteğe bağlı)",fCity:"Şehir",fAddress:"Fatura adresi",fQty:"Adet (bilgisayar paketi)",
+fTerms:'<a href="#" data-legal="sales" target="_blank">Mesafeli Satış Sözleşmesi</a>, <a href="#" data-legal="eula" target="_blank">Lisans Sözleşmesi</a> ve <a href="#" data-legal="privacy" target="_blank">Aydınlatma Metni</a>\'ni okudum, kabul ediyorum.',
+fInstant:"Dijital içeriğin hemen teslim edilmesini onaylıyorum ve bu nedenle cayma hakkımın sona ereceğini biliyorum.",fPay:"Ödemeye geç",fCancel:"Vazgeç",buyFor:(n)=>`${n} — satın al`,
+errGeneric:"Ödeme başlatılamadı. Lütfen tekrar deneyin.",errSetup:"Online ödeme henüz yapılandırılmadı.",legal:"Mesafeli Satış · Lisans · Gizlilik"},
+fa:{dir:"rtl",navChapters:"فصل‌ها",navLabs:"آزمایشگاه‌ها",navPricing:"قیمت‌ها",navContact:"تماس",ctTitle:"پشتیبانی و ارتباط با ما",ctSub:"برای پرسش، پشتیبانی فنی، پیشنهاد مدرسه یا تعویض کامپیوتر با ما در تماس باشید.",ctEmail:"ایمیل",ctPhone:"تلفن",ctOffice:"دفتر",ctLinks:"لینک‌ها",ctWrite:"نوشتن",ctCall:"تماس",ctVerify:"استعلام گواهی",navFaq:"پرسش‌ها",eyebrow:"۱۴ سال به بالا · آفلاین · سه‌زبانه",
+title:"آکادمی‌ای که <span>هدایت هوش مصنوعی</span> را یاد می‌دهد، نه فقط استفاده از آن",lead:"ژانسه یک برنامه دسکتاپ آفلاین است که مهندسی پرامپت، ابزارهای چندرسانه‌ای، پایتون، عامل‌های هوشمند و اخلاق هوش مصنوعی را به نوجوانان آموزش می‌دهد. بدون اینترنت، بدون حساب کاربری و بدون تبلیغ؛ داده دانش‌آموز از کامپیوتر خارج نمی‌شود.",
+ctaBuy:"دیدن قیمت‌ها",ctaFree:"دانلود رایگان فصل ۱",chip1:"۱۸ درس · ۲۱۶ پرسش",chip2:"آزمایشگاه آفلاین پایتون",chip3:"۱۲ مأموریت پرامپت",chip4:"گواهی دیجیتال امضاشده",
+chTitle:"۶ فصل، یک مسیر",chSub:"فصل ۱ برای همه رایگان است. بقیه را به اندازه نیازت باز کن.",
+labsTitle:"امتحان کن، نه فقط بخوان",labsSub:"در هر فصل یک آزمایشگاه تعاملی: کد بنویس، نور را تنظیم کن، سوگیری داده را ببین.",
+capPy:"پایتون آفلاین: بنویس، اجرا کن، مأموریت‌ها خودکار تصحیح می‌شوند",capLight:"استودیوی نور و دوربین: ساختن پرامپت تصویری قدم‌به‌قدم",capBias:"شبیه‌ساز سوگیری داده: فاصله عدالت را ببین",
+priceTitle:"قیمت‌ها",priceSub:"پرداخت یک‌باره · فصل ۱ همیشه رایگان",regionTR:"ترکیه (₺)",regionINTL:"بین‌المللی ($)",
+taxTR:"قیمت‌ها با احتساب مالیات KDV است. پرداخت امن با iyzico؛ امکان اقساط بسته به بانک شما.",taxINTL:"قیمت‌ها به دلار است. مالیات محلی هنگام پرداخت توسط Paddle (فروشنده رسمی ما) افزوده می‌شود.",
+popular:"پرطرفدارترین",lifetime:"یک‌باره",perYear:"/ سال",devices:(n)=>`${n.toLocaleString("fa")} کامپیوتر`,chaptersL:(c)=>`فصل‌های ۱ تا ${Math.max(...c).toLocaleString("fa")}`,buy:"خرید",contact:"تماس با ما",
+incl:["همه درس‌ها، آزمون‌ها و مأموریت‌ها","به‌روزرسانی رایگان محتوا","فعال‌سازی فوری با کد"],exam:"آزمون جامع + گواهی دیجیتال",
+schoolLine:(t,p)=>`${t}: ${p}`,
+faqTitle:"پرسش‌های پرتکرار",q1:"اینترنت لازم است؟",a1:"نه. برنامه کاملاً آفلاین کار می‌کند. فقط برای فعال‌سازی کد خرید یک بار اینترنت لازم است؛ برای کامپیوترهای بدون اینترنت، فعال‌سازی دستی هم ممکن است.",
+q2:"کد را چطور دریافت می‌کنم؟",a2:"بلافاصله بعد از پرداخت، کد روی صفحه نمایش داده و به ایمیلتان فرستاده می‌شود. در برنامه: تنظیمات ← مجوز و فصل‌ها ← «فعال‌سازی با کد خرید».",
+q3:"اگر کامپیوترم را عوض کنم؟",a3:"به ما پیام دهید؛ تعداد معقولی تعویض دستگاه رایگان است.",q4:"داده دانش‌آموزان کجاست؟",a4:"فقط روی کامپیوتر شما. ژانسه هیچ‌وقت نام، نمره یا پاسخ دانش‌آموزان را دریافت نمی‌کند.",
+q5:"گواهی مدرک رسمی است؟",a5:"نه. گواهی پایان دوره با امضای دیجیتال است که با QR قابل‌تأیید است و نشان می‌دهد دوره و آزمون جامع کامل شده است.",
+fName:"نام",fSurname:"نام خانوادگی",fEmail:"ایمیل (کد به این آدرس فرستاده می‌شود)",fPhone:"تلفن (اختیاری)",fCity:"شهر",fAddress:"آدرس صورت‌حساب",fQty:"تعداد (بسته کامپیوتر)",
+fTerms:'<a href="#" data-legal="sales" target="_blank">قرارداد فروش از راه دور</a>، <a href="#" data-legal="eula" target="_blank">قرارداد مجوز</a> و <a href="#" data-legal="privacy" target="_blank">متن حریم خصوصی</a> را خواندم و می‌پذیرم.',
+fInstant:"تحویل فوری محتوای دیجیتال را تأیید می‌کنم و می‌دانم به همین دلیل حق انصراف ندارم.",fPay:"رفتن به پرداخت",fCancel:"انصراف",buyFor:(n)=>`خرید — ${n}`,
+errGeneric:"پرداخت شروع نشد. لطفاً دوباره تلاش کنید.",errSetup:"پرداخت آنلاین هنوز تنظیم نشده است.",legal:"فروش از راه دور · مجوز · حریم خصوصی"},
+en:{dir:"ltr",navChapters:"Chapters",navLabs:"Labs",navPricing:"Pricing",navContact:"Contact",ctTitle:"Support & contact",ctSub:"Reach us for questions, technical support, school quotes or computer changes.",ctEmail:"E-mail",ctPhone:"Phone",ctOffice:"Office",ctLinks:"Links",ctWrite:"Write",ctCall:"Call",ctVerify:"Verify a certificate",navFaq:"FAQ",eyebrow:"Ages 14+ · offline · 3 languages",
+title:"The academy that teaches teens to <span>direct AI</span>, not just use it",lead:"JANSE is an offline desktop app that teaches prompt engineering, multimodal tools, Python, AI agents and AI ethics. No internet, no accounts, no ads — student data never leaves the computer.",
+ctaBuy:"See pricing",ctaFree:"Download chapter 1 free",chip1:"18 lessons · 216 questions",chip2:"Offline Python lab",chip3:"12 prompt missions",chip4:"Signed digital certificate",
+chTitle:"6 chapters, one journey",chSub:"Chapter 1 is free for everyone. Unlock the rest at your own pace.",
+labsTitle:"Try it, don't just read it",labsSub:"An interactive lab in every chapter: write code, set the light, see data bias.",
+capPy:"Offline Python: write, run, missions are graded automatically",capLight:"Light & camera studio: build an image prompt step by step",capBias:"Data bias simulator: see the fairness gap",
+priceTitle:"Pricing",priceSub:"One-time payment · chapter 1 always free",regionTR:"Türkiye (₺)",regionINTL:"International ($)",
+taxTR:"Prices include Turkish VAT (KDV). Secure payment with iyzico; instalments depend on your bank.",taxINTL:"Prices in USD. Local VAT / sales tax is added at checkout by Paddle, our reseller (Merchant of Record).",
+popular:"Most popular",lifetime:"one-time",perYear:"/ year",devices:(n)=>n===1?"1 computer":`${n} computers`,chaptersL:(c)=>`Chapters 1–${Math.max(...c)}`,buy:"Buy",contact:"Contact us",
+incl:["All lessons, quizzes and missions","Free content updates","Instant activation with a code"],exam:"Final exam + digital certificate",
+schoolLine:(t,p)=>`${t}: ${p}`,
+faqTitle:"Frequently asked questions",q1:"Do I need internet?",a1:"No. The app works fully offline. Activating a purchase code needs internet once; computers without internet can be activated by hand.",
+q2:"How do I get my code?",a2:"Right after payment the code is shown on screen and e-mailed to you. In the app: Settings → Licence & chapters → “Activate with purchase code”.",
+q3:"What if I change computers?",a3:"Write to us — a reasonable number of device changes is free.",q4:"Where is student data?",a4:"Only on your computer. JANSE never receives student names, scores or answers.",
+q5:"Is the certificate an official diploma?",a5:"No. It is a digitally signed completion certificate, verifiable by QR code, showing the course and final exam were completed.",
+fName:"First name",fSurname:"Last name",fEmail:"E-mail (your code is sent here)",fPhone:"Phone (optional)",fCity:"City",fAddress:"Billing address",fQty:"Quantity (computer packs)",
+fTerms:'I have read and accept the <a href="#" data-legal="sales" target="_blank">distance sales contract</a>, the <a href="#" data-legal="eula" target="_blank">licence agreement</a> and the <a href="#" data-legal="privacy" target="_blank">privacy notice</a>.',
+fInstant:"I agree that the digital content is delivered immediately and understand that I therefore lose the right of withdrawal.",fPay:"Continue to payment",fCancel:"Cancel",buyFor:(n)=>`Buy — ${n}`,
+errGeneric:"Could not start the payment. Please try again.",errSetup:"Online payment is not configured yet.",legal:"Distance sales · Licence · Privacy"},
+};
+const CH = {
+  tr:[["Yapay zekânın temelleri","Ücretsiz"],["Prompt mühendisliği","Altın formül, akıl yürütme, halüsinasyon"],["Çoklu ortam araçları","Görsel, ses ve video yapay zekâsı"],["Kodlama mantığı","Algoritma, Python, yapay zekâyla kod"],["Otonom ajanlar","Ajanlar, çoklu ajan ekipleri, iş akışları"],["Ufuk 2075","Adalet, gizlilik, güven, final sınavı"]],
+  fa:[["مبانی هوش مصنوعی","رایگان"],["مهندسی پرامپت","فرمول طلایی، استدلال، توهم"],["ابزارهای چندرسانه‌ای","هوش مصنوعی تصویر، صدا و ویدیو"],["منطق کدنویسی","الگوریتم، پایتون، کد با هوش مصنوعی"],["عامل‌های خودمختار","عامل‌ها، تیم‌های چندعاملی، جریان کاری"],["افق ۲۰۷۵","عدالت، حریم خصوصی، اعتماد، آزمون جامع"]],
+  en:[["AI foundations","Free"],["Prompt engineering","Golden formula, reasoning, hallucinations"],["Multimodal tools","Image, audio and video AI"],["Coding logic","Algorithms, Python, coding with AI"],["Autonomous agents","Agents, multi-agent teams, workflows"],["Horizon 2075","Fairness, privacy, trust, final exam"]],
+};
+const q = new URLSearchParams(location.search);
+let lang = ["tr","fa","en"].includes(q.get("lang")) ? q.get("lang") : (localStorage.getItem("janse.lang") || ((navigator.language||"").startsWith("fa") ? "fa" : (navigator.language||"").startsWith("tr") ? "tr" : "en"));
+let region = ["TR","INTL"].includes(q.get("region")) ? q.get("region") : (localStorage.getItem("janse.region") || (lang === "tr" ? "TR" : "INTL"));
+let cfg = {}, pricing = null, paddleReady = false;
+const $ = (s) => document.querySelector(s);
+const fmt = (n, cur) => new Intl.NumberFormat(lang === "fa" ? "fa-IR" : lang === "tr" ? "tr-TR" : "en-US", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(n);
+const newClaim = () => { const b = crypto.getRandomValues(new Uint8Array(24)); return btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = t.dir;
+  document.querySelectorAll("[data-t]").forEach((el) => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-t-html]").forEach((el) => { el.innerHTML = t[el.dataset.tHtml]; });
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.querySelectorAll("[data-region]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.region === region));
+  document.querySelectorAll("[data-legal]").forEach((a) => { const u = cfg.legal?.[a.dataset.legal]; if (u) a.href = u; });
+  $("#chapterCards").innerHTML = CH[lang].map(([h, p], i) => `<div class="card ch"><b>${(i + 1).toLocaleString(lang === "fa" ? "fa" : "en")}</b><div><h3>${h}</h3><p>${p}</p></div></div>`).join("");
+  $("#taxNote").textContent = region === "TR" ? t.taxTR : t.taxINTL;
+  $("#legal").textContent = t.legal;
+  if (cfg.downloadUrl) $("#dl").href = cfg.downloadUrl;
+  $("#videoSlot").innerHTML = cfg.videoUrl ? `<iframe class="video" src="${encodeURI(cfg.videoUrl)}" title="JANSE" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe><div style="height:20px"></div>` : "";
+  renderTiers();
+  renderContact();
+}
+
+function renderContact() {
+  const t = T[lang], sp = cfg.support || {}, box = $("#contactCards");
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const safeUrl = (u) => /^https:\/\/[^\s"<>]+$/.test(u || "") ? u : "";
+  const cards = [];
+  if (sp.email) cards.push(`<div class="card"><span class="k">${t.ctEmail}</span><span class="v" dir="ltr">${esc(sp.email)}</span><div class="row"><a class="btn btn--p btn--sm" href="mailto:${encodeURIComponent(sp.email).replace("%40", "@")}">${t.ctWrite}</a></div></div>`);
+  if (sp.phone || sp.whatsapp) {
+    const tel = (sp.phone || "+" + sp.whatsapp).replace(/[^0-9+]/g, "");
+    cards.push(`<div class="card"><span class="k">${t.ctPhone}</span><span class="v" dir="ltr">${esc(sp.phone || "+" + sp.whatsapp)}</span><div class="row">${/^[0-9]{8,15}$/.test(sp.whatsapp || "") ? `<a class="btn btn--wa btn--sm" href="https://wa.me/${sp.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<a class="btn btn--g btn--sm" href="tel:${esc(tel)}">${t.ctCall}</a></div></div>`);
+  }
+  const addr = sp.address?.[lang], hours = sp.hours?.[lang];
+  if (addr || hours) cards.push(`<div class="card"><span class="k">${t.ctOffice}</span>${addr ? `<span class="v" style="font-size:15px">${esc(addr)}</span>` : ""}${hours ? `<span style="color:var(--mute);font-size:14px">${esc(hours)}</span>` : ""}</div>`);
+  const v = safeUrl(sp.verify_url), w = safeUrl(sp.website);
+  if (v || w) cards.push(`<div class="card"><span class="k">${t.ctLinks}</span><div class="row">${v ? `<a class="btn btn--g btn--sm" href="${esc(v)}" target="_blank" rel="noopener">${t.ctVerify}</a>` : ""}</div></div>`);
+  box.innerHTML = cards.join("");
+  document.getElementById("contact").hidden = !cards.length;
+}
+
+function renderTiers() {
+  const t = T[lang], box = $("#tiers"), school = $("#schoolCard");
+  if (!pricing) { box.innerHTML = `<div class="card">…</div>`; return; }
+  const cur = pricing.regions[region].currency;
+  const main = pricing.tiers.filter((x) => !x.school), sch = pricing.tiers.find((x) => x.school);
+  box.innerHTML = main.map((x) => {
+    const full = Math.max(...x.chapters) >= 6;
+    return `<div class="card tier ${x.highlight ? "hl" : ""}">${x.highlight ? `<span class="badge">${t.popular}</span>` : ""}
+      <div><h3>${x.name[lang]}</h3><p>${x.audience[lang]}</p></div>
+      <div class="price">${fmt(x.prices[region], cur)} <small>${x.term_days ? t.perYear : t.lifetime}</small></div>
+      <ul><li>${t.chaptersL(x.chapters)}</li><li>${t.devices(x.devices)}</li>${t.incl.map((s) => `<li>${s}</li>`).join("")}${full ? `<li>${t.exam}</li>` : ""}</ul>
+      <button class="btn ${x.highlight ? "btn--p" : "btn--g"}" data-buy="${x.id}">${t.buy}</button></div>`;
+  }).join("");
+  if (sch) {
+    school.hidden = false;
+    school.innerHTML = `<div><h3 style="margin:0">${sch.name[lang]}</h3><p style="margin:4px 0 0;color:var(--dim)">${sch.audience[lang]}</p></div>
+      <div style="display:flex;align-items:center;gap:14px"><span class="price" style="font-size:26px">${fmt(sch.prices[region], cur)} <small>${sch.term_days ? t.perYear : t.lifetime}</small></span>
+      <button class="btn btn--g" data-buy="${sch.id}">${t.buy}</button></div>`;
+  }
+  document.querySelectorAll("[data-buy]").forEach((b) => b.onclick = () => buy(b.dataset.buy));
+  const pre = q.get("tier");
+  if (pre && !renderTiers.scrolled) { renderTiers.scrolled = true; document.querySelector(`[data-buy="${CSS.escape(pre)}"]`)?.closest(".card")?.scrollIntoView({ block: "center" }); }
+}
+
+let pendingTier = null;
+function buy(tierId) {
+  const t = T[lang], tier = pricing.tiers.find((x) => x.id === tierId);
+  if (!cfg.workerUrl) { alert(t.errSetup); return; }
+  if (region === "INTL") {
+    if (!paddleReady || !tier.paddle_price_id || tier.paddle_price_id.includes("REPLACE")) { alert(t.errSetup); return; }
+    const claim = newClaim();
+    localStorage.setItem("janse.claim", claim);
+    Paddle.Checkout.open({
+      items: [{ priceId: tier.paddle_price_id, quantity: 1 }],
+      customData: { claim, lang, tier: tier.id },
+      settings: { displayMode: "overlay", locale: lang === "fa" ? "en" : lang, successUrl: `${location.origin}${location.pathname.replace(/[^/]*$/, "")}thanks.html#c=${claim}&lang=${lang}` },
+    });
+    return;
+  }
+  // Turkish distance-sales rules: the contract pages must be published before taking payments
+  if (!cfg.legal?.sales || !cfg.legal?.eula || !cfg.legal?.privacy) { alert(t.errSetup); return; }
+  pendingTier = tier;
+  $("#buyTitle").textContent = t.buyFor(`${tier.name[lang]} · ${fmt(tier.prices.TR, "TRY")}`);
+  $("#buyErr").textContent = "";
+  $("#buyForm").quantity.closest("label").hidden = !tier.school;
+  $("#buyDlg").showModal();
+}
+
+$("#buyForm").addEventListener("submit", async (e) => {
+  if (e.submitter?.value !== "go") return;
+  e.preventDefault();
+  const f = e.target, t = T[lang];
+  if (!f.reportValidity()) return;
+  const claim = newClaim();
+  localStorage.setItem("janse.claim", claim);
+  $("#buyGo").disabled = true;
+  try {
+    const r = await fetch(`${cfg.workerUrl}/api/checkout/iyzico`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      tier: pendingTier.id, quantity: pendingTier.school ? Number(f.quantity.value || 1) : 1, lang, claim,
+      buyer: { name: f.name.value, surname: f.surname.value, email: f.email.value, phone: f.phone.value, city: f.city.value, address: f.address.value, country: "Turkey" } }) });
+    const j = await r.json();
+    if (!r.ok || !j.paymentPageUrl) throw new Error(j.error || "init");
+    location.href = j.paymentPageUrl;
+  } catch { $("#buyErr").textContent = t.errGeneric; $("#buyGo").disabled = false; }
+});
+
+document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("janse.lang", lang); render(); });
+document.querySelectorAll("[data-region]").forEach((b) => b.onclick = () => { region = b.dataset.region; localStorage.setItem("janse.region", region); render(); });
+
+(async () => {
+  render();
+  try { cfg = await (await fetch("config.json", { cache: "no-store" })).json(); } catch {}
+  try { const sp = await (await fetch("pricing.json", { cache: "no-store" })).json(); pricing = JSON.parse(sp.payload); } catch {}
+  render();
+  if (cfg.paddleClientToken) {
+    const s = document.createElement("script");
+    s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.onload = () => { if (cfg.paddleEnvironment !== "production") Paddle.Environment.set("sandbox"); Paddle.Initialize({ token: cfg.paddleClientToken }); paddleReady = true; };
+    document.head.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
