@@ -1,12 +1,16 @@
 {
   "format": 1,
   "latest": {
-    "contentVersion": 202612200710,
-    "label": "0.1.0",
-    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612200710.jansepack",
-    "sha256": "a48487204b85e03d746aee53ca06ae6a12b2cdf738d6b6e639d291eed1d15568",
-    "size": 282993,
+    "contentVersion": 202612200801,
+    "label": "0.2.0",
+    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612200801.jansepack",
+    "sha256": "228d0fc3ee84e090a0136e6cb571ef03443083d2526d328bfbbe6bace9b04304",
+    "size": 332145,
     "minApp": "0.4.0",
-    "notes": {}
+    "notes": {
+      "fa": "فصل سوم — ابزارشناسی و آفرینش چندرسانه‌ای (تصویر، صدا، ویدیو و پروژه‌های چندوجهی)",
+      "tr": "Üçüncü bölüm — Yapay Zekâ Araçları ve Çoklu Ortam Üretimi (görsel, ses, video ve çok modlu projeler)",
+      "en": "Chapter 3 — AI Tools & Multimodal Creation (images, audio, video and multimodal projects)"
+    }
   }
 }
