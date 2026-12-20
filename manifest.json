@@ -1,11 +1,11 @@
 {
   "format": 1,
   "latest": {
-    "contentVersion": 202612200903,
+    "contentVersion": 202612201137,
     "label": "1.0.0",
-    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612200903.jansepack",
-    "sha256": "3b2a5435cb3a4ac09753fcc3178a3f9484cd7fff604173bb0bbecf719124b4fc",
-    "size": 524658,
+    "url": "https://raw.githubusercontent.com/janse-istanbul/janse-content/main/packs/content-202612201137.jansepack",
+    "sha256": "c8f4c4d4ccbccf3383a2da210cdd9c2904d3da2d852b0cee3ada60ed7d8ce2c7",
+    "size": 1220980,
     "minApp": "0.4.0",
     "notes": {
       "fa": "نسخه ۱٫۰ — دوره کامل ژانسه با ۶ فصل و ۱۸ درس؛ از مبانی هوش مصنوعی تا عامل‌های خودمختار، اخلاق و افق ۲۰۷۵",
